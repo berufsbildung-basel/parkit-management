@@ -1,4 +1,3 @@
-README · MD
 # Installation of LED matrices
  
 Status: Proposal, not yet decided. Nothing in here is tested
@@ -14,11 +13,13 @@ Status: Proposal, not yet decided. Nothing in here is tested
 7. [Comparison Table](#7-comparison-table)
 8. [Recommended Solution](#8-recommended-solution)
 9. [3D-Model](#9-3d-model)
+10. [Open questions](#10-open-questions)
+ 
 ## 1. Context
  
 We have 8 parking spaces; this document will outline the available options for mounting the unit separately, including the cover and fasteners.
  
-Above each parking space, there is a metal rail; power cables will be routed through it, and LED panels indicating the status will be mounted on it.
+Above each parking space, there is a metal rail; power cables will be routed through it, and LED panels indicating the status will be mounted on it. The ceiling height and other details are tested in test T6 in the display specifications (`research/display-size/README.md`).
  
 ## 2. Risks
  
@@ -46,17 +47,20 @@ The mounting hardware (clamp/bracket) bolts straight into the backplate itself, 
 **Cons:**
 - Backplate must be rigid enough at the mounting points to carry the full load directly
 - Works best with a solid material (e.g. aluminium), not thin plastic
-### Option 2 — Sliding Metal Backplate
- 
-The backplate is a separate metal piece, not part of the rest of the enclosure, and slides into the box like a removable sliding lid. The enclosure itself is anchored to the rail; the backplate carries the LED panels' and electronics' load inside it.
- 
+
+### Option 2 — Clamp Holders Around the Enclosure
+
+Holders are attached around the enclosure, one at the top and one at the bottom. They clamp the LED unit between them and hold it firmly. This works with any enclosure material, because the holders grip the outside of the box and do not depend on the box wall.
+
 **Pros:**
-- Lightweight enclosure shell (e.g. 3D-printed) combined with a metal part only where load-bearing strength is needed
-- Backplate can be removed/slid out for maintenance without disassembling the whole unit
+- Works with any material (plastic, FR plastic, and others)
+- Holders at the top and bottom hold the unit very firmly
+- No need for thick or reinforced areas inside the enclosure walls
+- The unit can be removed by opening the holders
+
 **Cons:**
-- Needs a rigid slide-in channel so the backplate can't work its way loose over time
-- One more moving part/interface than a one-piece design
-**Electrical insulation:** a silicone insert (or another non-conductive layer) must be placed between the metal backplate and the electronics — controller board, panel driver PCBs, and connectors — so that no electronic component touches the metal directly.
+- Needs extra parts (at least two holders)
+- Holders must be made exactly to the size of the enclosure
  
 ### Option 3 — Support Shelf / Holders
  
@@ -69,14 +73,13 @@ A bracket or shelf is fixed to the rail, and the whole unit simply rests on it �
 - Relies entirely on gravity/friction — no positive retention against lateral movement or vibration
 - A secondary retention strap or lip is strongly recommended given the vibration risk already noted in [Risks](#2-risks)
 ## 4. Backplate
- 
-| | Electrical safety (conductive?) | Fire resistance | Moisture | Corrosion | Weight | Availability |
+ | | Electrical safety (conductive?) | Fire resistance | Moisture | Corrosion | Weight | Availability |
 |---|---|---|---|---|---|---|
-| **3D-printed PETG/ASA** | Non-conductive — safe insulator | Burns | Doesn't absorb | Not applicable | ~0.4–0.6 kg | Print it yourself, sized exactly as needed |
-| **3D-printed Fire-retardant ABS/PC FR (V0)** | Non-conductive — safe insulator | Self-extinguishing, but still combustible | Barely absorbs | Not applicable | ~0.4–0.6 kg | Print it yourself, sized exactly as needed |
-| **Aluminium sheet** | Conductive — needs grounding/insulation around live parts | Non-combustible (A1) | Doesn't absorb | Not an issue (only the fasteners are) | ~1.9 kg | Cutting/bending order, takes a bit longer |
- 
-**Note:** for the plastic options, the whole enclosure can be 3D-printed as one piece, with a sliding/removable back cover made of metal instead — that way the mounting points, which carry the actual load, stay on the metal part, while the rest of the box can stay in plastic.
+| **3D-printed PETG/ASA** | Non-conductive — safe insulator | Burns | Doesn't absorb | Not applicable | ~??? kg | Print it yourself, sized exactly as needed |
+| **3D-printed Fire-retardant ABS/PC FR (V0)** | Non-conductive — safe insulator | Self-extinguishing, but still combustible | Barely absorbs | Not applicable | ~??? kg | Print it yourself, sized exactly as needed |
+
+**Note:**  At present, we have two options that could theoretically be used. We are open to other options, which will be added following further research. We have so far found that materials such as wood and metal are not right for us due to their properties
+
  
 ### Additional design requirements for the enclosure
  
@@ -86,7 +89,7 @@ Regardless of which material is chosen, the enclosure design must account for:
 Keep water, condensation, and dust out, even with vents open
  
 2. **Cable openings**
-Sized for the power and HUB75 data cables, without becoming a weak point for moisture
+Sized for the power cable, without becoming a weak point for moisture
  
 3. **Ventilation**
 Enough airflow for the heat from 4 LED panels to escape
@@ -96,6 +99,12 @@ A solid attachment point to the ceiling structure
  
 5. **Mounting the LED panels**
 A reliable way to fix the panels inside the enclosure
+
+6. **Mounting the Interstate 75 W**
+Fixed mounting points for the driver board inside the enclosure
+
+7. **Mounting the power supply**
+Space and mounting points for a power supply unit inside the enclosure, if one is used
  
 ## 5. Attaching the LED Panels to the Backplate
  
@@ -111,40 +120,42 @@ Both options require the enclosure to have reliable, pre-planned mounting points
 ### Dimensions
  
 ```
-           ◄──────────────── 675 mm ────────────────►
+           ◄──────────────── 650 mm ────────────────►
          ┌──────────────────────────────────────────┐  ▲
          │                                          │  │
-         │              enclosure footprint         │ 355 mm
+         │              enclosure footprint         │ 325 mm
          │                                          │  │
          └──────────────────────────────────────────┘  ▼
-                         depth: 44 mm
+                         depth: 20 mm
 ```
  
-Outer enclosure footprint: ~675 × 355 mm, ~44 mm deep (from the current 3D model).
+Outer enclosure footprint: ~650 × 325 mm, ~20 mm deep 
  
 ### Estimated weight
  
 | Component | Weight |
 |---|---|
-| 4× LED panels (Waveshare RGB-Matrix-P5-64x32, confirmed) | ~1.9 kg (~474 g each) |
-| Enclosure lid + tray (3D-printed) | ~0.4–0.6 kg |
-| Aluminium backplate (3mm) | ~1.9 kg |
-| **Total** | **~3.5–4.5 kg** |
- 
-The panel weight above is confirmed for the specific product ordered (AliExpress item 1005011661208809). The total is higher than the 2.5 kg figure used in earlier risk notes, so mounting hardware should be sized against this updated number rather than the original estimate.
+| 4× LED panels (Waveshare RGB-Matrix-P5-64x32, confirmed) | ??? |
+| Enclosure lid + tray (3D-printed) | ??? |
+| Aluminium backplate (3mm) | ??? |
+| Interstate 75 W | ???|
+| PSU | ??? |
+| **Total** | **~???** |
+
+
  
 ### Ventilation
  
-Vents should be side-mounted rather than top-mounted, since the unit sits flush against the ceiling and hot air has nowhere to rise into above it. Louvered vents (angled slats with a drip edge) are preferred over plain holes, so rain or condensation cannot enter directly. A small drip hole at the lowest point of the enclosure is recommended as a backup in case condensation forms inside. If passive airflow proves insufficient once built, a small filtered fan can be added as a fallback.
+Vents should be side-mounted rather than top-mounted, since the unit sits flush against the ceiling and hot air has nowhere to rise into above it. Louvered vents (angled slats with a drip edge) are preferred over plain holes, so that condensation and splashes (for example from washing the garage floor) cannot enter directly. Because a parking garage has elevated humidity and temperature swings, condensation may form inside the enclosure. A small drip hole at the lowest point of the enclosure is recommended as a backup so that any collected moisture can drain. If passive airflow proves insufficient once built, a small fan can be added as a fallback.
  
 ### Cable access
  
 | Cable | Opening |
 |---|---|
-| Power (5V) | 9 mm, grommeted |
-| HUB75 ribbon (data) | ~22×5 mm slot |
- 
-Both openings are already defined in the enclosure model, routed through the same rail that carries the existing cable ladder.
+| Power (230V) | 9 mm, grommeted |
+
+ This point depends on open question 10.1. But most of the cables will be inside 
+
  
 ## 7. Comparison Table
  
@@ -161,8 +172,18 @@ Both openings are already defined in the enclosure model, routed through the sam
  
 **Option 2 — Sliding Metal Backplate**, with the LED panels attached using **bolts/screws** and a **silicone insert** between the metal backplate and the electronics.
  
-This option keeps the load-bearing mounting points on metal, which addresses the material fatigue and wall-thickness risks listed in [Risks](#2-risks), while the rest of the enclosure can still be 3D-printed to the exact required size. It also allows the backplate to be removed for maintenance without taking the whole unit off the rail. Bolted panels are preferred over magnets because of the vibration expected in the parking garage.
+This option keeps the load-bearing mounting points on metal, which addresses the material fatigue and wall-thickness risks listed in [Risks](#2-risks), while the rest of the enclosure can still be 3D-printed (Fire-retardant ABS/PC FR) to the exact required size. It also allows the backplate to be removed for maintenance without taking the whole unit off the rail. Bolted panels are preferred over magnets because of the vibration expected in the parking garage.
  
-## 10. 3D-Model
+## 9. 3D-Model
 
 A 3D model will be created later.
+
+## 10. Open questions 
+
+1. Will PSU be inside or outside the case?
+2. Do we need grounding? 
+3. What type of mounting is it supposed to be?
+
+
+
+
