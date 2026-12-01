@@ -187,22 +187,8 @@ without affecting the remaining controllers.
 Remote deactivation cannot be guaranteed while a device is
 offline. Therefore, server-side credential revocation is essential.
 
-## 7. Implementation Plan
 
-- [x] Create prototype polling loop diagram.
-- [x] Create production polling loop diagram.
-- [ ] Review and finalize both polling diagrams.
-- [ ] Define production API requirements.
-- [ ] Create provisioning and maintenance diagram.
-- [ ] Define provisioning tooling.
-- [ ] Create security architecture diagram.
-- [ ] Define secure update mechanism.
-- [ ] Test TLS support on the Interstate 75 W.
-- [ ] Test network failure and recovery behaviour.
-- [ ] Test stale data and emergency deactivation.
-- [ ] Validate the architecture on all eight controllers.
-
-## 8. Open Questions
+## 7. Open Questions
 
 1. What is the final production API endpoint?
 2. Should the production polling interval remain at 10 seconds?
@@ -218,5 +204,3 @@ offline. Therefore, server-side credential revocation is essential.
 
 This architecture is a working proposal and is subject to further
 discussion, implementation and testing.
-
-Feedback and suggestions for improvement are welcome.
