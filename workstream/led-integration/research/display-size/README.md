@@ -40,7 +40,7 @@ A display setup is acceptable when it meets all of these. C1 to C4 are rules of 
 |---|---|---|
 | C1 | **Readable distance.** Text that a driver must read is readable at the distance measured on site. Rule: readable distance = letter height x 200. For a quick glance while driving, use letter height x 120. | `DISP-01` |
 | C2 | **Minimum letter size.** Must-read text is at least 7 pixels tall. The licence plate is 12 to 14 pixels tall. Text below 7 pixels is only for extra information. | `DISP-01`, `DISP-02` |
-| C3 | **Content budget.** One main item (plate or `FREE`) and one secondary item (time). At most 3 lines, about 9 to 12 characters per line. | `DISP-02`, `DISP-04` |
+| C3 | **Content budget.** One main item (plate or `BOOKABLE`) and one secondary item (time). At most 3 lines, about 9 to 12 characters per line. | `DISP-02`, `DISP-04` |
 | C4 | **Angle.** The display faces the direction drivers come from. Beyond about 45 degrees to the side, text is not reliable. | `DISP-01`, `DISP-05` |
 | C5 | **Far distance works without reading.** From further away than C1 allows, the driver still sees the state (free / reserved) by shape or layout, not by colour alone. | `DISP-06` |
 | C6 | **Colours.** Small text is white, yellow or green on black. No blue or pure red for small text. Brightness is capped so the display does not glare in a dark garage. | `DISP-03`, `DISP-06` |

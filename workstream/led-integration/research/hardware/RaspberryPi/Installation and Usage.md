@@ -2,15 +2,15 @@
 
 This guide explains how the PARKIT Raspberry Pi prototype was installed, how to connect to it, and how to run code. The Raspberry Pi runs without a screen, keyboard, or desktop interface.
 
-The final orchestrator device has not been selected (see [decisions](../../../../../project-notes/decisions.md) and display specification section 4.3). Coordinate the final naming with PR #8. The existing hostname and username are temporary setup identifiers, not an architecture decision.
+The final LED integration architecture has not been selected (see [decisions](../../../../../project-notes/decisions.md) and display specification section 4.3). PR #8 evaluates both direct-to-PARKIT and orchestrator options; this generic Raspberry Pi setup does not imply a choice between them. The hostname and username below are setup examples only.
 
 ## 1. System details
 
 | Item | Value |
 |---|---|
-| Hostname | `PARKIT-Orchestrator` |
-| Local network address | `parkit-orchestrator.local` |
-| Username | `parkit-orchestrator` |
+| Hostname | `raspberrypi` |
+| Local network address | `raspberrypi.local` |
+| Username | `parkit` |
 | Password | Stored in the team password manager; **not in GitHub** |
 | Operating system | Raspberry Pi OS Lite (64-bit), Debian 13 (Trixie) |
 | CPU architecture | `aarch64` |
@@ -50,7 +50,7 @@ Select the microSD card. In this setup it appeared as **Generic USB SD Reader Me
 
 ### Step 3 — Set the hostname
 
-In **Customisation**, enter `PARKIT-Orchestrator` as the hostname.
+In **Customisation**, enter `raspberrypi` as the hostname. The screenshot shows an earlier setup value; use the neutral hostname shown here.
 
 ![Hostname setup](img/03-set-hostname.png)
 
@@ -62,7 +62,7 @@ Use **Bern, Switzerland**, time zone **Europe/Zurich**, and keyboard layout **ch
 
 ### Step 5 — Create the user
 
-Set the username to `parkit-orchestrator`. Create a strong password and save it in the team password manager.
+Set the username to `parkit`. Create a strong password and save it in the team password manager. The screenshot shows an earlier setup value.
 
 ![User account setup with password hidden](img/05-create-user.png)
 
@@ -100,7 +100,7 @@ Complete the setup, write the OS to the card, wait for verification, and safely 
 Connect with SSH:
 
 ```bash
-ssh parkit-orchestrator@parkit-orchestrator.local
+ssh parkit@raspberrypi.local
 ```
 
 On the first connection, check the host key fingerprint against a trusted value before accepting it. Enter the Linux password when asked. The password will not appear while typing.
@@ -110,7 +110,7 @@ On the first connection, check the host key fingerprint against a trusted value 
 If `.local` does not work, find the Pi's IP address in the router's connected-device list and use:
 
 ```bash
-ssh parkit-orchestrator@<PI_IP_ADDRESS>
+ssh parkit@<PI_IP_ADDRESS>
 ```
 
 If SSH cannot connect, check that both devices are on `router-parkit-pt` and that the router does not have client isolation enabled.
@@ -208,13 +208,13 @@ If the `venv` package is missing, it may need to be installed when internet or a
 Run this on the **Mac**, not inside the SSH session:
 
 ```bash
-scp ./test.py parkit-orchestrator@parkit-orchestrator.local:~/projects/hello/
+scp ./test.py parkit@raspberrypi.local:~/projects/hello/
 ```
 
 Then connect to the Pi and run the file:
 
 ```bash
-ssh parkit-orchestrator@parkit-orchestrator.local
+ssh parkit@raspberrypi.local
 cd ~/projects/hello
 python3 test.py
 ```

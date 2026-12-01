@@ -1,6 +1,6 @@
 # Panel mockups
 
-Extracted from the original composite JPEG; PNG export does not restore source resolution. Layout reuse below is a proposal for review, not a change to the use-case specification.
+Each distinct design is available as an individual PNG for review. Where a use case reuses a design, the applicable use-case image is referenced below. Layout reuse is a proposal for review, not a change to the use-case specification.
 
 UC-13 is a reservation ending soon; UC-14 is the next reservation; UC-15 to UC-17 cover guest or third-party reservations.
 
@@ -58,7 +58,7 @@ UC-13 is a reservation ending soon; UC-14 is the next reservation; UC-15 to UC-1
 
 ## DISP-UC-14
 
-UC-11/12 as a starting point; NEXT date and time still need explicit design review.
+See [DISP-UC-11](Mockups/DISP-UC-11.png) and [DISP-UC-12](Mockups/DISP-UC-12.png) as starting points; NEXT date and time still need explicit design review.
 
 ## DISP-UC-15
 
@@ -70,7 +70,7 @@ UC-11/12 as a starting point; NEXT date and time still need explicit design revi
 
 ## DISP-UC-17
 
-UC-07 or UC-15 depending on reservation details.
+See [DISP-UC-07](Mockups/DISP-UC-07.png) or [DISP-UC-15](Mockups/DISP-UC-15.png), depending on reservation details.
 
 ## DISP-UC-18
 
@@ -106,27 +106,27 @@ UC-07 or UC-15 depending on reservation details.
 
 ## DISP-UC-26
 
-UC-01–06 or UC-19–25 after recalculation.
+See [DISP-UC-01](Mockups/DISP-UC-01.png) or [DISP-UC-19](Mockups/DISP-UC-19.png) after recalculation.
 
 ## DISP-UC-27
 
-UC-07–12 or UC-19–25 with updated times.
+See [DISP-UC-07](Mockups/DISP-UC-07.png) or [DISP-UC-19](Mockups/DISP-UC-19.png) with updated times.
 
 ## DISP-UC-28
 
-UC-07–12 or UC-15 with updated plate.
+See [DISP-UC-07](Mockups/DISP-UC-07.png) or [DISP-UC-15](Mockups/DISP-UC-15.png) with the updated plate.
 
 ## DISP-UC-29
 
-Recalculate both affected panels using the applicable layouts.
+Recalculate both affected panels using the applicable layouts; see [DISP-UC-07](Mockups/DISP-UC-07.png) and [DISP-UC-01](Mockups/DISP-UC-01.png) for examples.
 
 ## DISP-UC-30
 
-UC-07–12 or UC-20–24.
+See [DISP-UC-07](Mockups/DISP-UC-07.png) or [DISP-UC-20](Mockups/DISP-UC-20.png).
 
 ## DISP-UC-31
 
-UC-01–06 or UC-19–25, or next reservation layout.
+See [DISP-UC-01](Mockups/DISP-UC-01.png), [DISP-UC-19](Mockups/DISP-UC-19.png), or [DISP-UC-12](Mockups/DISP-UC-12.png) for the next-reservation layout.
 
 ## DISP-UC-32
 

@@ -11,6 +11,8 @@ The API provides the current parking status and all the information needed to di
 
 The following status names and availability fields are a proposed API contract for team review. PARKIT knows reservations, not physical vehicle presence. Unknown availability must not be inferred as UNAVAILABLE.
 
+These are the API status values used by the mockups. The `NO_DATA` value is rendered on the panel as `NO DATA`.
+
 ### Supported Statuses
 
 | Status | Description |
