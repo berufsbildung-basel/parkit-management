@@ -11,9 +11,8 @@ Status: Proposal, not yet decided. Nothing in here is tested
 5. [Attaching the LED Panels to the Backplate](#5-attaching-the-led-panels-to-the-backplate)
 6. [Dimensions, Weight, Ventilation, Cable Access](#6-dimensions-weight-ventilation-cable-access)
 7. [Comparison Table](#7-comparison-table)
-8. [Recommended Solution](#8-recommended-solution)
-9. [3D-Model](#9-3d-model)
-10. [Open questions](#10-open-questions)
+8. [3D-Model](#8-3d-model)
+9. [Open questions](#9-open-questions)
  
 ## 1. Context
  
@@ -23,18 +22,18 @@ Above each parking space, there is a metal rail; power cables will be routed thr
  
 ## 2. Risks
  
-1. **Lid material fatigue / cracking**
+1. **Lid material fatigue / cracking, vibration**
 Material under sustained load + vibration may creep or crack at mount points over time.
  
 2. **Wall thickness at mount points**
 If the wall of the lid is too thin near the attachment point, it may crack or the threads may strip, regardless of the strength of the attachment itself.
  
-3. **Vibration and impact**
-Over time, the fastening loosens further due to vibration and accidental impacts.
- 
-4. **Exhaust, humidity, temperature swings**
+3. **Exhaust, humidity, temperature swings**
 In a parking garage, there is higher humidity, residual exhaust gases, and greater temperature fluctuations; this accelerates the corrosion of metal parts and places stress on the cover material due to thermal cycling.
- 
+
+4. **Mains voltage and fire**
+The unit will be surrounded by many metal elements and supplied with high-voltage cable. This is dangerous: as fault can cause an electicshock or a fire
+
 ## 3. Mounting Options
  
 ### Option 1 — Direct Mounting into the Backplate
@@ -72,6 +71,20 @@ A bracket or shelf is fixed to the rail, and the whole unit simply rests on it �
 **Cons:**
 - Relies entirely on gravity/friction — no positive retention against lateral movement or vibration
 - A secondary retention strap or lip is strongly recommended given the vibration risk already noted in [Risks](#2-risks)
+
+### Option 4 — DIN Rail Mount
+
+A standard DIN rail  is fixed to the metal rail in the ceiling. The back of the enclosure has two clips or hooks that snap onto the DIN rail. The unit is hung on the rail and locked in place.
+
+**Pros:**
+- The DIN rail is a standard, cheap part, so no custom rail is needed
+- The unit is quick to install and remove
+- The slots in the rail allow the unit to be moved along it
+
+**Cons:**
+- The clips on the enclosure carry the whole load, so they must be thick and strong (see wall thickness risk in [Risks](#2-risks))
+
+
 ## 4. Backplate
  | | Electrical safety (conductive?) | Fire resistance | Moisture | Corrosion | Weight | Availability |
 |---|---|---|---|---|---|---|
@@ -104,7 +117,7 @@ A reliable way to fix the panels inside the enclosure
 Fixed mounting points for the driver board inside the enclosure
 
 7. **Mounting the power supply**
-Space and mounting points for a power supply unit inside the enclosure, if one is used
+Space and mounting points for a power supply unit inside the enclosure
  
 ## 5. Attaching the LED Panels to the Backplate
  
@@ -133,12 +146,11 @@ Outer enclosure footprint: ~650 × 325 mm, ~20 mm deep
  
 ### Estimated weight
  
-| Component | Weight |
+| Component | Weight (kg) |
 |---|---|
-| 4× LED panels (Waveshare RGB-Matrix-P5-64x32, confirmed) | ??? |
-| Enclosure lid + tray (3D-printed) | ??? |
-| Aluminium backplate (3mm) | ??? |
-| Interstate 75 W | ???|
+| 4× LED panels (Waveshare RGB-Matrix-P5-64x32, confirmed), Interstate 75 W | 0.90 |
+| Backplate  | depends on the option |
+| Holders | depends on the option |
 | PSU | ??? |
 | **Total** | **~???** |
 
@@ -148,37 +160,41 @@ Outer enclosure footprint: ~650 × 325 mm, ~20 mm deep
  
 Vents should be side-mounted rather than top-mounted, since the unit sits flush against the ceiling and hot air has nowhere to rise into above it. Louvered vents (angled slats with a drip edge) are preferred over plain holes, so that condensation and splashes (for example from washing the garage floor) cannot enter directly. Because a parking garage has elevated humidity and temperature swings, condensation may form inside the enclosure. A small drip hole at the lowest point of the enclosure is recommended as a backup so that any collected moisture can drain. If passive airflow proves insufficient once built, a small fan can be added as a fallback.
  
+### Measured conditions in the garage
+
+| Date | Humidity | Temperature |
+|---|---|---|
+| 01.12.2026 | 40 % | 16.5 °C |
+
+These are single readings and not enough to judge condensation risk. Humidity and temperature should be logged over several days and seasons
+
 ### Cable access
  
 | Cable | Opening |
 |---|---|
 | Power (230V) | 9 mm, grommeted |
 
- This point depends on open question 10.1. But most of the cables will be inside 
-
+ This point depends on open question 10.1. But most of the cables will be inside HUB75 ribbons and 5 V wiring run inside the enclosure and need no opening. The only opening is for the 230 V mains cable
  
 ## 7. Comparison Table
  
-| Criterion | Option 1 — Direct mounting | Option 2 — Sliding metal backplate | Option 3 — Support shelf |
-|---|---|---|---|
-| **Load capacity** | Depends on backplate material — good with aluminium, weak with plastic | High — load carried by the metal part | Good vertically, none laterally |
-| **Vibration resistance** | Good if bolted into solid material | Good, provided the slide-in channel is rigid | Low without an extra retention strap |
-| **Electrical safety** | Depends on material — metal needs insulation | Requires a silicone insert between metal and electronics | Not affected by the mounting itself |
-| **Installation effort** | Low | Medium — backplate and shell are separate parts | Lowest |
-| **Maintenance access** | Unit must be unbolted | Backplate slides out without removing the whole unit | Unit can be lifted off directly |
-| **Parts count** | Lowest | Medium | Low, plus a retention strap |
+| Criterion | Option 1 — Direct mounting | Option 2 — Clamp holders | Option 3 — Support shelf | Option 4 — DIN rail |
+|---|---|---|---|---|
+| **Load capacity** | Depends on backplate material; weak with plastic unless reinforced | High; load is held by the top and bottom holders around the enclosure | Good vertically, none laterally | Limited by the clips; must be checked against the total weight |
+| **Vibration resistance** | Good if bolted into solid material | Good, if the holders are locked with screws | Low without an extra retention strap | Medium; needs a lock and end stops |
+| **Electrical safety** | Any metal part must be connected to protective earth (PE) | Plastic holders need no earthing; metal holders must be earthed or kept away from live parts | Not affected by the mounting itself; a metal shelf must be earthed | The metal DIN rail must be earthed or kept away from live parts |
+| **Material independence** | Needs a rigid backplate | Works with any enclosure material | Works with any enclosure material | Needs strong clips on the enclosure |
+| **Installation effort** | Low | Medium; holders must be fitted and locked | Lowest | Low; the unit snaps onto the rail |
+| **Maintenance access** | Unit must be unbolted | Unit is removed by opening the holders | Unit can be lifted off directly | Unit is unlocked and lifted off the rail |
+| **Parts count** | Lowest | Medium; at least two holders | Low, plus a retention strap | Low; rail, clips and a lock |
+
+
  
-## 8. Recommended Solution
- 
-**Option 2 — Sliding Metal Backplate**, with the LED panels attached using **bolts/screws** and a **silicone insert** between the metal backplate and the electronics.
- 
-This option keeps the load-bearing mounting points on metal, which addresses the material fatigue and wall-thickness risks listed in [Risks](#2-risks), while the rest of the enclosure can still be 3D-printed (Fire-retardant ABS/PC FR) to the exact required size. It also allows the backplate to be removed for maintenance without taking the whole unit off the rail. Bolted panels are preferred over magnets because of the vibration expected in the parking garage.
- 
-## 9. 3D-Model
+## 8. 3D-Model
 
 A 3D model will be created later.
 
-## 10. Open questions 
+## 9. Open questions 
 
 1. Will PSU be inside or outside the case?
 2. Do we need grounding? 
