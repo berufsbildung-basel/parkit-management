@@ -199,7 +199,7 @@ A 3D model will be created later.
 1. Will PSU be inside or outside the case?
 2. Do we need grounding? 
 3. What type of mounting is it supposed to be?
-
+4. What type of material should we use?
 
 
 
