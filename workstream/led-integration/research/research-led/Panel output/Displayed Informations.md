@@ -7,7 +7,7 @@
 2. **Reservation periods**
     - The system must support the reservation periods used by Parkit, including morning, afternoon, and full-day reservations.
     - The system must correctly show when a parking space becomes available again.
-    - Availability information such as FREE UNTIL 12:00 should be supported where needed.
+    - Availability information such as BOOKABLE UNTIL 12:00 should be supported where needed.
 3. **Licence plates**
     - The system must support the licence plate formats required by the project.
     - Different licence plate lengths and supported characters must be handled.
@@ -69,9 +69,9 @@ _Note: Times are examples. Actual reservation periods are defined in Parkit._
 |Status|Display|
 |---|---|
 |Reserved|`BS 123456`|
-|Free|`FREE`|
-|Free until next reservation|`FREE UNTIL 12:00`|
-|Free all day|`FREE ALL DAY`|
+|Bookable|`BOOKABLE`|
+|Bookable until next reservation|`BOOKABLE UNTIL 12:00`|
+|Bookable all day|`BOOKABLE ALL DAY`|
 
 ### 3.3 Automatic Switching
 
@@ -81,7 +81,7 @@ _Note: Times are examples. Actual reservation periods are defined in Parkit._
     
 - Automatically update the licence plate.
     
-- Display `FREE` when no reservation is active or scheduled to start immediately.
+- Display `BOOKABLE` when no reservation is active or scheduled to start immediately.
     
 
 **Example – Consecutive Reservations**
@@ -90,7 +90,7 @@ _Note: Times are examples. Actual reservation periods are defined in Parkit._
 |---|---|
 |08:00–12:00|`BS 123456`|
 |12:00–18:00|`B AB 1234`|
-|After 18:00|`FREE`|
+|After 18:00|`BOOKABLE`|
 
 ---
 
@@ -251,4 +251,4 @@ _Note: Times are examples. Actual reservation periods are defined in Parkit._
 
 - Display complete or partially hidden licence plates?
 
-![[Pasted image 20261019092254.png]]
+![Displayed information](displayed-information-example.png)

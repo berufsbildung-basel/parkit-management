@@ -12,6 +12,7 @@ The exact layout, colours, text, and information priority will be defined during
 
 ---
 
+
 ## 2. Available Parking Spaces
 
 | ID | Use Case |
