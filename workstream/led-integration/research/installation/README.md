@@ -151,8 +151,8 @@ Outer enclosure footprint: ~650 × 325 mm, ~20 mm deep
 | 4× LED panels (Waveshare RGB-Matrix-P5-64x32, confirmed), Interstate 75 W | 0.90 |
 | Backplate  | depends on the option |
 | Holders | depends on the option |
-| PSU | ??? |
-| **Total** | **~???** |
+| PSU(RSP-200-5) | 0.72 |
+| **Total** | **~1.62(+ Holders and Backplate)** |
 
 
  
