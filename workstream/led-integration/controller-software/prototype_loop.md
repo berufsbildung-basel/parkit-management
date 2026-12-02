@@ -1,6 +1,6 @@
 # LED Integration — Prototype Loop: Polling a Local Rails Instance for the Demo
 
-**Summary:** The prototype loop shows the state of one parking space on an LED display. A local Parkit instance on a laptop (localhost) answers a simple request for one space. A controller (Interstate 75 W) asks Parkit every 10 seconds and redraws the display only when the answer changed. A reservation made in the browser appears on the display within about 10 seconds. The document describes what was built, how it works and its limits. How to run the demo is in the [demo instruction](demo-instruction.md). The step to the real Parkit is a separate plan: Productizing the loop (next spec).
+**Summary:** The prototype loop shows the state of one parking space on an LED display. A local Parkit instance on a laptop (localhost) answers a simple request for one space. A controller (Interstate 75 W) asks Parkit every 10 seconds and redraws the display only when the answer changed. A reservation made in the browser appears on the display within about 10 seconds. The document describes what was built, how it works and its limits. How to run the demo is in the [demo instruction](/workstream/led-integration/controller-software/demo_instruction.md). The step to the real Parkit is a separate plan: [productizing the loop](../controller-software/productizing_loop.md) (next spec).
 
 > **The demo has no security.** The test endpoint needs no key, uses plain HTTP and is open to everyone in the local network. It runs only on a laptop, with test data, and is never committed or deployed. Security is planned in a separate security spec.
 
@@ -32,7 +32,7 @@ flowchart LR
 | Part | Setup in the demo |
 |---|---|
 | Parkit | Rails application on a laptop, started with `bin/rails server -b 0.0.0.0` so that it accepts connections from the network. Local PostgreSQL database |
-| Test data | The local database is filled by the Parkit seed (parking spaces 1 to 8). A local script `tmp/demo_setup.rb` replaces them by spaces with the real numbers 42 and 45 to 51 and makes one user with a car an admin. The script is in the [`demo_instruction.md`](../controller-software/demo_instruction.md) (demo-instruction.md#3-test-data). It is not part of the repository (`tmp/` is ignored by Git) |
+| Test data | The local database is filled by the Parkit seed (parking spaces 1 to 8). A local script `tmp/demo_setup.rb` replaces them by spaces with the real numbers 42 and 45 to 51 and makes one user with a car an admin. It is not part of the repository (`tmp/` is ignored by Git) |
 | Network | A phone hotspot on 2.4 GHz. The laptop and the controller join it. The laptop has an address in this network |
 | Controller | Interstate 75 W, MicroPython, code uploaded over USB with the MicroPico plugin |
 | Display | One LED display, 128 x 64 pixels in the controller code |
@@ -48,7 +48,7 @@ flowchart LR
 
 Parkit models used, read-only: `ParkingSpot`, `Reservation` (scope `active_on_date`), `Vehicle`.
 
-**On the controller:** the existing drawing code (font, logo, `show_parking()`) was extended with the Wi-Fi connection, the request to Parkit and the polling loop (section 5). The code is in the controller repository in two versions with the same behaviour: `demo/` (split into modules and classes) and `demo-single-file/` (the team's single `main.py` with the demo changes).
+**On the controller:** the existing drawing code (font, logo, `show_parking()`) was extended with the Wi-Fi connection, the request to Parkit and the polling loop (section 5). The code is in the controller repository in two versions with the same behaviour: `demo/modular` (split into modules and classes) and `demo-single-file/` (the team's single `basic_status_mock_with_request.py` with the demo changes).
 
 ## 3. The loop
 
@@ -101,21 +101,13 @@ The answer has three fields. The fields of `Json-response.md` are not part of th
 
 The plate in the example comes from the seed of the local database. In the Parkit interface the vehicle is shown as `mTD-1617 (Buick / A4)`: plate, make and model. Only the plate is in the answer. The display draws the letters in capitals and the `-` as a space: `MTD 1617`.
 
-### 4.2 How the status is determined
 
-1. Find the parking space by `number` (the display of space 42 asks for 42, as decided on 02-11-2026).
-2. Take the reservations of this space for today (`active_on_date(today)`). The scope excludes cancelled reservations.
-3. A reservation is current if `start_time <= now` and `now < end_time + 1 minute`. The one minute covers reservations that end at 23:59 or 11:59.
-4. If there is a current reservation, the status is `RESERVED`, otherwise `FREE`.
-5. The plate: for a guest reservation its own `guest_license_plate`, otherwise the plate of the reservation's vehicle (`license_plate_number`).
-
-Time and date use the application time zone (`Time.current`, `Europe/Zurich`).
 
 ## 5. Controller side
 
 ### 5.1 Display
 
-The picture is 128 x 64 pixels. The driver (`hub75.Hub75(256, 32, panel_type=PANEL_FM6126A)`) sees the display as one strip of 256 x 32 pixels, so `set_pixel` maps the picture: the upper half (y < 32) goes to the pixels 128 to 255, the lower half is turned by 180 degrees and goes to the pixels 0 to 127. Brightness is 1.0.
+The picture is 128 x 64 pixels. The driver sees the display as one strip of 256 x 32 pixels, so `set_pixel` maps the picture: the upper half (y < 32) goes to the pixels 128 to 255, the lower half is turned by 180 degrees and goes to the pixels 0 to 127. Brightness is 1.0.
 
 | Element | Position | Content |
 |---|---|---|
