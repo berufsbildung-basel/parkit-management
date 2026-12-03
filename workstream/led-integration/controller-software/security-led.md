@@ -2,7 +2,7 @@
 
 **Status:** Proposal for review.
 
-**Summary:** API keys, TLS, secure updates, emergency deactivation and stolen devices. For each item this spec says what we need, what already exists in Parkit, what is still missing and how we check it. The prototype has none of these measures: its test endpoint has no key and uses plain HTTP, and runs only on a laptop. Questions for the reviewer are in section 8.
+**Summary:** API keys, TLS, secure updates, emergency deactivation and stolen devices. For each item this spec says what we need, what already exists in Parkit, what is still missing and how we check it. The prototype has none of these measures: its test endpoint has no key and uses plain HTTP, and runs only on a laptop.
 
 ---
 
@@ -27,7 +27,7 @@ A controller can read only the data of its own parking space. Its connection is 
 
 **Prototype:** no key, no authorization, plain HTTP. Wi-Fi name and password are in a local file on each board.
 
-**Parkit today** (`TBD`):
+**Parkit today**:
 
 - API keys for service users exist. Header `Authorization: Bearer <key>`. A key belongs to a service user (role `service`), has rights (scopes), an expiry date and can be revoked.
 - Only a hash of the key is stored. The key itself is shown once, when it is created.
@@ -84,7 +84,7 @@ Requirements: only code from our repository runs on the boards. A board can go b
 Proposal:
 
 1. First version: the team updates the boards over USB with the tool of the provisioning spec. No remote access to a board.
-2. Later: the boards are on a router that gives them internet, so an update without a visit is possible. MicroPython has no built-in SSH server (`TBD`). Options to evaluate: the board fetches updates itself over HTTPS (signed, verified before use), or WebREPL (file copy over Wi-Fi; not confirmed for the Pico W port). A router with mobile internet usually does not accept connections from outside, so the board asking the server is the likelier way. Not tested; which option works on the Pico W is open (question 6).
+2. Later: the boards are on a router that gives them internet, so an update without a visit is possible. MicroPython has no built-in SSH server (`TBD`). Options to evaluate: the board fetches updates itself over HTTPS (signed, verified before use), or WebREPL (file copy over Wi-Fi; not confirmed for the Pico W port). A router with mobile internet usually does not accept connections from outside, so the board asking the server is the likelier way. Not tested; which option works on the Pico W is open.
 
 Criteria: after an update the code version on the board equals the version in the repository (`verify`).
 
