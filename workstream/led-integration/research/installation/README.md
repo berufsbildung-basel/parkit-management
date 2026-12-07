@@ -165,6 +165,7 @@ Vents should be side-mounted rather than top-mounted, since the unit sits flush 
 | Date | Humidity | Temperature |
 |---|---|---|
 | 01.12.2026 | 40 % | 16.5 °C |
+| 07.12.2026 | 34 % | 14.9 °C |
 
 These are single readings and not enough to judge condensation risk. Humidity and temperature should be logged over several days and seasons
 
